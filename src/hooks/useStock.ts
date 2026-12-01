@@ -8,6 +8,7 @@ import {
   adjustIngredientStock,
   listRecentStockLogs,
   listStockLogs,
+  listStockLogsForRange,
   stockInIngredient,
   type AdjustmentPayload,
   type StockInPayload,
@@ -35,6 +36,26 @@ export function useRecentStockLogs(limit = 6, types?: StockLogType[]) {
   return useQuery({
     queryKey: [...queryKeys.recentLogs(limit, types), selectedBranch?.id ?? 'none'] as const,
     queryFn: () => listRecentStockLogs(limit, types, selectedBranch!.id),
+    enabled: Boolean(selectedBranch),
+  });
+}
+
+export function useStockLogsForRange(from: string, to: string) {
+  const { selectedBranch } = useBranches();
+  return useQuery({
+    queryKey: [
+      'stock-logs',
+      'report',
+      selectedBranch?.id ?? 'none',
+      from,
+      to,
+    ] as const,
+    queryFn: () =>
+      listStockLogsForRange({
+        branchId: selectedBranch!.id,
+        from,
+        to,
+      }),
     enabled: Boolean(selectedBranch),
   });
 }

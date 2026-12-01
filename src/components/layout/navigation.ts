@@ -2,6 +2,7 @@ import {
   BookOpen,
   Boxes,
   CupSoda,
+  FileSpreadsheet,
   LayoutDashboard,
   PackagePlus,
   type LucideIcon,
@@ -20,4 +21,5 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/stock-in', label: 'Stock In', shortLabel: 'Restock', icon: PackagePlus },
   { to: '/usage', label: 'Daily Usage', shortLabel: 'Usage', icon: CupSoda },
   { to: '/recipes', label: 'Recipes & Logs', shortLabel: 'Recipes', icon: BookOpen },
+  { to: '/reports', label: 'Reports', shortLabel: 'Reports', icon: FileSpreadsheet },
 ];

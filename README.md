@@ -13,6 +13,7 @@ There is **no customer POS** here. The app is for the shop team: stock health, d
 | **Stock In** | Record a delivery with supplier, note, and a live current → incoming → new-stock preview. |
 | **Daily Usage & Spoilage** | Bulk **Cups Sold Today** form calls `log_daily_drink_usage` to deduct recipe ingredients. A second mode records spoilage or signed adjustments. |
 | **Recipes & Audit Logs** | Inspect drink recipes, cost per cup and margin, plus a paginated, filterable `stock_logs` audit trail. |
+| **Reports** | Stock valuation, low/out-of-stock lists, and period movement summaries with CSV and print/PDF export. |
 
 ## Quick start
 
@@ -91,6 +92,7 @@ src/
     inventory/      filters, table, mobile cards, add/edit modal
     layout/         sidebar, mobile top bar + bottom nav, app shell
     recipes/        recipe cards, audit table/cards, audit panel
+    reports/        report filters and responsive report table/cards
     stock/          stock-in form, recent restocks, stock log row
     ui/             button, card, badge, fields, modal, tabs, states…
     usage/          cups-sold form, drink row, deduction preview, spoilage

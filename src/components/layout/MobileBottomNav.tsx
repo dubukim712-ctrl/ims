@@ -5,10 +5,10 @@ import { cn } from '@/lib/cn';
 export function MobileBottomNav() {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-espresso-100 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-espresso-100 bg-white/95 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] backdrop-blur lg:hidden"
       aria-label="Mobile navigation"
     >
-      <div className="grid grid-cols-5">
+      <div className="grid grid-cols-6 gap-0.5 px-1">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           return (

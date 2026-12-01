@@ -20,7 +20,7 @@ export function Sidebar() {
   const initials = (user?.email ?? "SM").slice(0, 2).toUpperCase();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-espresso-900 text-cream-100 lg:flex">
+    <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-espresso-900 text-cream-100 lg:flex">
       <div className="shrink-0 px-5 pb-4 pt-6">
         <div className="flex items-center gap-3">
           <img

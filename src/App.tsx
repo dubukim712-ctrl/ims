@@ -24,6 +24,9 @@ const DailyUsagePage = lazy(() =>
 const RecipesAuditPage = lazy(() =>
   import('@/pages/RecipesAuditPage').then((module) => ({ default: module.RecipesAuditPage })),
 );
+const ReportsPage = lazy(() =>
+  import('@/pages/ReportsPage').then((module) => ({ default: module.ReportsPage })),
+);
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 );
@@ -55,6 +58,7 @@ function AuthenticatedApp() {
             <Route path="stock-in" element={<StockInPage />} />
             <Route path="usage" element={<DailyUsagePage />} />
             <Route path="recipes" element={<RecipesAuditPage />} />
+            <Route path="reports" element={<ReportsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

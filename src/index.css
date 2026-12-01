@@ -40,3 +40,81 @@
     overflow: hidden;
   }
 }
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-shell {
+    background: #ffffff !important;
+    padding-left: 0 !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-kpis {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .print-kpis .rounded-2xl {
+    break-inside: avoid;
+    border: 1px solid #e0d1be !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 10px !important;
+  }
+
+  .print-table {
+    display: block !important;
+    border: 1px solid #e0d1be !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-table .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .print-table table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 10px !important;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table th,
+  .print-table td {
+    padding: 6px 8px !important;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
+  }
+}

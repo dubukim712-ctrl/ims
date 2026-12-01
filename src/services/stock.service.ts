@@ -11,6 +11,12 @@ export interface StockLogFilters {
   branchId?: string;
 }
 
+export interface StockLogRangeFilters {
+  branchId: string;
+  from: string;
+  to: string;
+}
+
 const LOG_SELECT = `
   id, branch_id, ingredient_id, drink_id, change_amount, type, note, supplier,
   previous_stock, new_stock, cups_sold, created_at,
@@ -61,6 +67,38 @@ export async function listRecentStockLogs(
   const { data, error } = await query;
   if (error) throw new Error(error.message);
   return (data ?? []) as unknown as StockLog[];
+}
+
+const REPORT_PAGE_SIZE = 1000;
+const REPORT_MAX_PAGES = 10;
+
+/** Load every stock movement in a date range for the reports page. */
+export async function listStockLogsForRange({
+  branchId,
+  from,
+  to,
+}: StockLogRangeFilters): Promise<StockLog[]> {
+  const rows: StockLog[] = [];
+
+  for (let page = 0; page < REPORT_MAX_PAGES; page += 1) {
+    const offset = page * REPORT_PAGE_SIZE;
+    const { data, error } = await supabase
+      .from('stock_logs')
+      .select(LOG_SELECT)
+      .eq('branch_id', branchId)
+      .gte('created_at', from)
+      .lte('created_at', to)
+      .order('created_at', { ascending: false })
+      .range(offset, offset + REPORT_PAGE_SIZE - 1);
+
+    if (error) throw new Error(error.message);
+
+    const batch = (data ?? []) as unknown as StockLog[];
+    rows.push(...batch);
+    if (batch.length < REPORT_PAGE_SIZE) break;
+  }
+
+  return rows;
 }
 
 export interface StockInPayload {
