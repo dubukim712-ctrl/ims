@@ -1,20 +1,23 @@
 import { NavLink, Link } from "react-router-dom";
-import { ArrowRight, Settings, TriangleAlert } from "lucide-react";
+import { ArrowRight, LogOut, Settings, TriangleAlert } from "lucide-react";
 import { NAV_ITEMS } from "@/components/layout/navigation";
 import { useIngredients } from "@/hooks/useIngredients";
 import { cn } from "@/lib/cn";
 import { useState } from "react";
 import { useBranches } from "@/context/BranchContext";
+import { useAuth } from "@/context/AuthContext";
 import { BranchManagerModal } from "@/components/layout/BranchManagerModal";
 import { Select } from "@/components/ui/Select";
 
 export function Sidebar() {
   const { branches, selectedBranch, setSelectedBranch } = useBranches();
+  const { user, signOut } = useAuth();
   const [branchModal, setBranchModal] = useState<"add" | "edit" | null>(null);
   const { data: ingredients } = useIngredients();
   const lowCount = (ingredients ?? []).filter(
     (item) => item.current_stock <= item.reorder_level,
   ).length;
+  const initials = (user?.email ?? "SM").slice(0, 2).toUpperCase();
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-espresso-900 text-cream-100 lg:flex">
@@ -155,15 +158,26 @@ export function Sidebar() {
         </div>
 
         <div className="mt-4 flex items-center gap-3 px-2 pb-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-caramel-500/20 text-xs font-bold text-caramel-200">
-            SM
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-caramel-500/20 text-xs font-bold text-caramel-200">
+            {initials}
           </span>
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold text-cream-50">Shop Manager</p>
-            <p className="text-[10px] text-espresso-300">
-              Internal inventory tool
+            <p className="truncate text-[10px] text-espresso-300">
+              {user?.email ?? "Internal inventory tool"}
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              void signOut().catch(() => undefined);
+            }}
+            title="Sign out"
+            aria-label="Sign out"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-espresso-300 transition hover:bg-white/5 hover:text-cream-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel-400"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
       {branchModal ? (

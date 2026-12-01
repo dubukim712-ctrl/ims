@@ -6,18 +6,12 @@ import { Toaster } from 'sonner';
 import App from '@/App';
 import { queryClient } from '@/lib/queryClient';
 import '@/index.css';
-import { BranchProvider } from '@/context/BranchContext';
-import { RealtimeProvider } from '@/context/RealtimeProvider';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <BranchProvider>
-          <RealtimeProvider>
-            <App />
-          </RealtimeProvider>
-        </BranchProvider>
+        <App />
         <Toaster
           richColors
           closeButton

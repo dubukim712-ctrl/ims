@@ -1,14 +1,16 @@
 import { Link, useLocation } from "react-router-dom";
-import { TriangleAlert } from "lucide-react";
+import { LogOut, TriangleAlert } from "lucide-react";
 import { NAV_ITEMS } from "@/components/layout/navigation";
 import { useIngredients } from "@/hooks/useIngredients";
 import { useBranches } from "@/context/BranchContext";
+import { useAuth } from "@/context/AuthContext";
 import { Select } from "@/components/ui/Select";
 
 export function MobileTopbar() {
   const location = useLocation();
   const { data: ingredients } = useIngredients();
   const { branches, selectedBranch, setSelectedBranch } = useBranches();
+  const { signOut } = useAuth();
   const current = NAV_ITEMS.find((item) =>
     item.to === "/"
       ? location.pathname === "/"
@@ -68,6 +70,17 @@ export function MobileTopbar() {
             />
             {lowCount > 0 ? `${lowCount} low` : "Stock ok"}
           </Link>
+          <button
+            type="button"
+            onClick={() => {
+              void signOut().catch(() => undefined);
+            }}
+            title="Sign out"
+            aria-label="Sign out"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-espresso-100 bg-white text-espresso-500 shadow-sm transition hover:text-espresso-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel-500"
+          >
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </header>

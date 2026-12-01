@@ -28,6 +28,12 @@ VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
 
+### Signing in
+
+The app is login-only — there is no sign-up screen. Create team accounts in your Supabase
+project under **Authentication → Users** (email + password), then sign in with those credentials.
+A signed-in session is kept in the browser and cleared when you use **Sign out**.
+
 Then open your Supabase project → **SQL Editor** and run these files in order:
 
 1. `supabase/01_tables.sql`
@@ -60,7 +66,7 @@ RPCs (all transactional, defined in `02_functions.sql`):
 - `upsert_recipe(p_drink_id, p_name, p_category, p_price, p_items, p_image_url)` — creates or replaces a drink and its recipe atomically
 - `upsert_drink(p_drink_id, p_name, p_category, p_price, p_image_url)` — creates or edits a drink independently of its recipe
 
-Drink images use the public `drink-images` storage bucket (JPEG, PNG, WebP or GIF; up to 5 MB). Anonymous uploads are enabled for this app's current no-login setup; restrict the bucket policies when adding authentication.
+Drink images use the public `drink-images` storage bucket (JPEG, PNG, WebP or GIF; up to 5 MB). The current policies allow anonymous uploads for this private tool; restrict the bucket policies when adding user-scoped access.
 
 `log_daily_drink_usage` validates stock, rejects drinks without recipes, deducts every recipe ingredient, writes one `usage` stock log per ingredient, and rolls back the whole batch if anything is short.
 
@@ -109,5 +115,5 @@ supabase/           schema, RPCs, policies, seed
 - **Mobile-first:** bottom navigation under `lg`, slide-up modal on phones, single-column forms that expand to grids on larger screens.
 - **Caching:** TanStack Query with 30s `staleTime`, 5min `gcTime`, and `keepPreviousData` for audit pagination.
 - **Validation:** shared Yup schemas in `src/validation`, wired through `yupResolver`.
-- **Security:** `03_policies_seed.sql` grants the anon key full table access so this private tool works without login. Add Supabase Auth and user-scoped RLS policies before exposing it publicly.
+- **Security:** the dashboard is protected by a Supabase email/password sign-in gate. Users are created in the Supabase Dashboard, and `BranchProvider`, realtime subscriptions, and table queries only mount after authentication. The SQL policies still grant the anon key table access for this private tool — add user-scoped RLS policies before exposing it publicly.
 - Drink names, categories, prices and recipe ingredient quantities can be added or edited from **Recipes & audit logs**.
