@@ -1,23 +1,23 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Download, FileSpreadsheet, Printer } from 'lucide-react';
-import { PageHeader } from '@/components/ui/PageHeader';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import { StatCard } from '@/components/ui/StatCard';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { EmptyState, ErrorState, LoadingState } from '@/components/ui/States';
-import { ReportFilters } from '@/components/reports/ReportFilters';
-import { ReportTable } from '@/components/reports/ReportTable';
-import { useBranches } from '@/context/BranchContext';
-import { useIngredients } from '@/hooks/useIngredients';
-import { useStockLogsForRange } from '@/hooks/useStock';
-import { getErrorMessage } from '@/lib/errors';
-import { formatMoney } from '@/lib/format';
+import { useEffect, useMemo, useState } from "react";
+import { Download, FileSpreadsheet, Printer } from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
+import { StatCard } from "@/components/ui/StatCard";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
+import { ReportFilters } from "@/components/reports/ReportFilters";
+import { ReportTable } from "@/components/reports/ReportTable";
+import { useBranches } from "@/context/BranchContext";
+import { useIngredients } from "@/hooks/useIngredients";
+import { useStockLogsForRange } from "@/hooks/useStock";
+import { getErrorMessage } from "@/lib/errors";
+import { formatMoney } from "@/lib/format";
 import {
   buildReportCsv,
   downloadCsv,
   getReportFilename,
-} from '@/lib/reportCsv';
+} from "@/lib/reportCsv";
 import {
   REPORT_TYPE_OPTIONS,
   buildReportRows,
@@ -27,18 +27,18 @@ import {
   toDateInputValue,
   type ReportRange,
   type ReportType,
-} from '@/lib/reports';
+} from "@/lib/reports";
 
 export function ReportsPage() {
   const { selectedBranch } = useBranches();
   const ingredientsQuery = useIngredients();
-  const [reportType, setReportType] = useState<ReportType>('valuation');
-  const [range, setRange] = useState<ReportRange>('last30');
+  const [reportType, setReportType] = useState<ReportType>("valuation");
+  const [range, setRange] = useState<ReportRange>("last30");
   const [customFrom, setCustomFrom] = useState(() =>
     toDateInputValue(new Date(Date.now() - 29 * 24 * 60 * 60 * 1000)),
   );
   const [customTo, setCustomTo] = useState(() => toDateInputValue());
-  const [category, setCategory] = useState('All Categories');
+  const [category, setCategory] = useState("All Categories");
   const [generatedAt, setGeneratedAt] = useState(() => new Date());
 
   const dateWindow = useMemo(
@@ -57,15 +57,16 @@ export function ReportsPage() {
   );
 
   useEffect(() => {
-    if (category !== 'All Categories' && !categories.includes(category)) {
-      setCategory('All Categories');
+    if (category !== "All Categories" && !categories.includes(category)) {
+      setCategory("All Categories");
     }
   }, [categories, category]);
 
   const scopedIngredients = useMemo(
-    () => (category === 'All Categories'
-      ? ingredients
-      : ingredients.filter((item) => item.category === category)),
+    () =>
+      category === "All Categories"
+        ? ingredients
+        : ingredients.filter((item) => item.category === category),
     [ingredients, category],
   );
 
@@ -84,7 +85,9 @@ export function ReportsPage() {
       (total, item) => total + item.current_stock * item.cost_per_unit,
       0,
     );
-    const outOfStock = scopedIngredients.filter((item) => item.current_stock <= 0).length;
+    const outOfStock = scopedIngredients.filter(
+      (item) => item.current_stock <= 0,
+    ).length;
     const lowOrOut = scopedIngredients.filter(
       (item) => item.current_stock <= item.reorder_level,
     ).length;
@@ -92,10 +95,11 @@ export function ReportsPage() {
     return { totalValue, outOfStock, lowOrOut };
   }, [scopedIngredients]);
 
-  const reportLabel = REPORT_TYPE_OPTIONS.find((option) => option.value === reportType)?.label
-    ?? 'Inventory Report';
-  const branchName = selectedBranch?.name ?? 'No branch selected';
-  const isMovementReport = reportType === 'movement';
+  const reportLabel =
+    REPORT_TYPE_OPTIONS.find((option) => option.value === reportType)?.label ??
+    "Inventory Report";
+  const branchName = selectedBranch?.name ?? "No branch selected";
+  const isMovementReport = reportType === "movement";
 
   const handleExport = () => {
     const exportedAt = new Date();
@@ -117,17 +121,20 @@ export function ReportsPage() {
 
   const emptyCopy = isMovementReport
     ? {
-        title: 'No stock movements in this period',
-        description: 'Try a wider date range or a different category to see movement activity.',
+        title: "No stock movements in this period",
+        description:
+          "Try a wider date range or a different category to see movement activity.",
       }
-    : reportType === 'low-stock'
+    : reportType === "low-stock"
       ? {
-          title: 'All stock looks healthy',
-          description: 'No items in this view are at or below their reorder level.',
+          title: "All stock looks healthy",
+          description:
+            "No items in this view are at or below their reorder level.",
         }
       : {
-          title: 'No inventory items found',
-          description: 'Add ingredients to this branch to generate a stock valuation.',
+          title: "No inventory items found",
+          description:
+            "Add ingredients to this branch to generate a stock valuation.",
         };
 
   return (
@@ -156,23 +163,27 @@ export function ReportsPage() {
       </div>
 
       <div className="print-only">
-        <p className="font-display text-2xl text-espresso-900">J.CRESENT CAFE &amp; EATERY</p>
+        <p className="font-display text-2xl text-espresso-900">
+          J.CRESCENT CAFE &amp; EATERY
+        </p>
         <h1 className="mt-1 font-display text-xl text-espresso-900">
           Inventory Report · {reportLabel}
         </h1>
         <div className="mt-2 grid gap-1 text-xs text-espresso-500 sm:grid-cols-2">
           <p>
-            <span className="font-semibold text-espresso-800">Branch:</span> {branchName}
+            <span className="font-semibold text-espresso-800">Branch:</span>{" "}
+            {branchName}
           </p>
           <p>
-            <span className="font-semibold text-espresso-800">Period:</span>{' '}
+            <span className="font-semibold text-espresso-800">Period:</span>{" "}
             {dateWindow.label}
           </p>
           <p>
-            <span className="font-semibold text-espresso-800">Category:</span> {category}
+            <span className="font-semibold text-espresso-800">Category:</span>{" "}
+            {category}
           </p>
           <p>
-            <span className="font-semibold text-espresso-800">Generated:</span>{' '}
+            <span className="font-semibold text-espresso-800">Generated:</span>{" "}
             {formatReportTimestamp(generatedAt)}
           </p>
         </div>
@@ -199,7 +210,7 @@ export function ReportsPage() {
         <StatCard
           label="Total items"
           value={String(scopedIngredients.length)}
-          hint={`${categories.length} categor${categories.length === 1 ? 'y' : 'ies'} tracked`}
+          hint={`${categories.length} categor${categories.length === 1 ? "y" : "ies"} tracked`}
         />
         <StatCard
           label="Total stock value"
@@ -220,7 +231,8 @@ export function ReportsPage() {
 
       {logsQuery.isError ? (
         <div className="no-print rounded-xl border border-berry-300 bg-berry-50 px-4 py-3 text-xs text-berry-700">
-          Movement totals could not be loaded. {getErrorMessage(logsQuery.error)}
+          Movement totals could not be loaded.{" "}
+          {getErrorMessage(logsQuery.error)}
         </div>
       ) : null}
 
@@ -251,7 +263,11 @@ export function ReportsPage() {
           icon={FileSpreadsheet}
           action={
             isMovementReport ? (
-              <Button variant="outline" size="sm" onClick={() => setRange('last30')}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setRange("last30")}
+              >
                 Show last 30 days
               </Button>
             ) : undefined

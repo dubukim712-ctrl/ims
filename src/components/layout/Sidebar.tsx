@@ -30,7 +30,7 @@ export function Sidebar() {
           />
           <div>
             <p className="font-display text-xl leading-none text-cream-50">
-              J.CRESENT
+              J.CRESCENT
             </p>
             <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-espresso-300">
               Cafe &amp; Eatery

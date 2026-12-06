@@ -5,7 +5,7 @@ import {
   toDateInputValue,
   type ReportRow,
   type ReportType,
-} from '@/lib/reports';
+} from "@/lib/reports";
 
 export function buildReportCsv({
   branchName,
@@ -22,30 +22,31 @@ export function buildReportCsv({
   rows: ReportRow[];
   includeMovement: boolean;
 }): string {
-  const reportLabel = REPORT_TYPE_OPTIONS.find((option) => option.value === reportType)?.label
-    ?? 'Inventory Report';
+  const reportLabel =
+    REPORT_TYPE_OPTIONS.find((option) => option.value === reportType)?.label ??
+    "Inventory Report";
   const headers = [
-    'Item Name',
-    'Category',
-    'Current Stock',
-    'Unit',
-    'Reorder Level',
-    'Unit Cost (₱)',
-    'Total Value (₱)',
-    'Status',
+    "Item Name",
+    "Category",
+    "Current Stock",
+    "Unit",
+    "Reorder Level",
+    "Unit Cost (₱)",
+    "Total Value (₱)",
+    "Status",
   ];
   if (includeMovement) {
-    headers.push('Restocked Qty', 'Used Qty', 'Movement Value (₱)');
+    headers.push("Restocked Qty", "Used Qty", "Movement Value (₱)");
   }
 
   const lines = [
-    csvRow(['J.CRESENT CAFE & EATERY']),
-    csvRow(['Inventory Report']),
-    csvRow(['Branch', branchName]),
-    csvRow(['Report Type', reportLabel]),
-    csvRow(['Period', rangeLabel]),
-    csvRow(['Generated', formatReportTimestamp(generatedAt)]),
-    '',
+    csvRow(["J.CRESCENT CAFE & EATERY"]),
+    csvRow(["Inventory Report"]),
+    csvRow(["Branch", branchName]),
+    csvRow(["Report Type", reportLabel]),
+    csvRow(["Period", rangeLabel]),
+    csvRow(["Generated", formatReportTimestamp(generatedAt)]),
+    "",
     csvRow(headers),
     ...rows.map(({ ingredient, totalValue, movement }) => {
       const cells: Array<string | number> = [
@@ -69,17 +70,17 @@ export function buildReportCsv({
     }),
   ];
 
-  return `\uFEFF${lines.join('\r\n')}`;
+  return `\uFEFF${lines.join("\r\n")}`;
 }
 
 export function getReportFilename(value: Date = new Date()): string {
-  return `jcresent-inventory-report-${toDateInputValue(value)}.csv`;
+  return `jcrescent-inventory-report-${toDateInputValue(value)}.csv`;
 }
 
 export function downloadCsv(filename: string, content: string): void {
-  const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
+  const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = filename;
   document.body.appendChild(anchor);
@@ -89,11 +90,11 @@ export function downloadCsv(filename: string, content: string): void {
 }
 
 function csvRow(cells: Array<string | number>): string {
-  return cells.map(csvCell).join(',');
+  return cells.map(csvCell).join(",");
 }
 
 function csvCell(value: string | number): string {
-  if (typeof value === 'number') return String(value);
+  if (typeof value === "number") return String(value);
 
   const safeValue = /^[=+\-@]/.test(value) ? `'${value}` : value;
   return `"${safeValue.replace(/"/g, '""')}"`;

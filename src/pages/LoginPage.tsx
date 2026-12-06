@@ -1,29 +1,32 @@
-import { useState, type FormEvent } from 'react';
-import { LockKeyhole, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { getErrorMessage } from '@/lib/errors';
-import { supabase } from '@/lib/supabase';
+import { useState, type FormEvent } from "react";
+import { LockKeyhole, Mail } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { getErrorMessage } from "@/lib/errors";
+import { supabase } from "@/lib/supabase";
 
 function friendlyAuthError(message: string): string {
   const normalized = message.toLowerCase();
 
-  if (normalized.includes('invalid login credentials')) {
-    return 'Incorrect email or password. Please try again.';
+  if (normalized.includes("invalid login credentials")) {
+    return "Incorrect email or password. Please try again.";
   }
-  if (normalized.includes('email not confirmed')) {
-    return 'This account has not been confirmed yet. Ask your manager to confirm it in Supabase.';
+  if (normalized.includes("email not confirmed")) {
+    return "This account has not been confirmed yet. Ask your manager to confirm it in Supabase.";
   }
-  if (normalized.includes('too many requests') || normalized.includes('rate limit')) {
-    return 'Too many sign-in attempts. Please wait a moment and try again.';
+  if (
+    normalized.includes("too many requests") ||
+    normalized.includes("rate limit")
+  ) {
+    return "Too many sign-in attempts. Please wait a moment and try again.";
   }
 
-  return message || 'We could not sign you in. Please try again.';
+  return message || "We could not sign you in. Please try again.";
 }
 
 export function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -34,7 +37,7 @@ export function LoginPage() {
     setError(null);
 
     if (!email.trim() || !password) {
-      setError('Enter your email and password to continue.');
+      setError("Enter your email and password to continue.");
       return;
     }
 
@@ -69,11 +72,13 @@ export function LoginPage() {
           <div className="flex items-center gap-3">
             <img
               src="/logo.png"
-              alt="J.Cresent Cafe & Eatery"
+              alt="J.Crescent Cafe & Eatery"
               className="h-12 w-12 shrink-0 rounded-2xl bg-espresso-900 object-contain p-1"
             />
             <div>
-              <p className="font-display text-xl leading-none text-espresso-900">J.CRESENT</p>
+              <p className="font-display text-xl leading-none text-espresso-900">
+                J.CRESCENT
+              </p>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-espresso-300">
                 Cafe &amp; Eatery
               </p>
@@ -82,19 +87,23 @@ export function LoginPage() {
 
           <div className="mt-7">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-caramel-600">
-              J.CRESENT DASHBOARD
+              J.CRESCENT DASHBOARD
             </p>
             <h1 className="mt-2 font-display text-3xl leading-tight text-espresso-900">
               Sign in to Inventory
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-espresso-500">
-              Use the account provided by your manager to open the shop workspace.
+              Use the account provided by your manager to open the shop
+              workspace.
             </p>
           </div>
 
           <form className="mt-7 space-y-5" onSubmit={handleSubmit} noValidate>
             <div className="space-y-1.5">
-              <label htmlFor="email" className="block text-xs font-semibold text-espresso-700">
+              <label
+                htmlFor="email"
+                className="block text-xs font-semibold text-espresso-700"
+              >
                 Email address
               </label>
               <div className="relative">
@@ -118,7 +127,10 @@ export function LoginPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="password" className="block text-xs font-semibold text-espresso-700">
+              <label
+                htmlFor="password"
+                className="block text-xs font-semibold text-espresso-700"
+              >
                 Password
               </label>
               <div className="relative">
@@ -150,20 +162,26 @@ export function LoginPage() {
               </div>
             ) : null}
 
-            <Button type="submit" size="lg" className="w-full" loading={submitting}>
-              {submitting ? 'Signing in…' : 'Sign In'}
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              loading={submitting}
+            >
+              {submitting ? "Signing in…" : "Sign In"}
             </Button>
           </form>
 
           <div className="mt-6 border-t border-espresso-100 pt-5">
             <p className="text-center text-[11px] leading-relaxed text-espresso-300">
-              Accounts are managed by the shop owner. Contact your manager if you need access.
+              Accounts are managed by the shop owner. Contact your manager if
+              you need access.
             </p>
           </div>
         </div>
 
         <p className="mt-5 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-espresso-300">
-          J.Cresent Cafe &amp; Eatery · Internal inventory
+          J.Crescent Cafe &amp; Eatery · Internal inventory
         </p>
       </main>
     </div>

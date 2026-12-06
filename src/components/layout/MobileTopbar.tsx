@@ -27,12 +27,12 @@ export function MobileTopbar() {
           <div className="flex min-w-0 items-center gap-2.5">
             <img
               src="/logo.png"
-              alt="J.Cresent Cafe & Eatery"
+              alt="J.Crescent Cafe & Eatery"
               className="h-9 w-9 shrink-0 rounded-xl object-contain"
             />
             <div className="min-w-0">
               <p className="truncate font-display text-lg leading-none text-espresso-900">
-                J.CRESENT
+                J.CRESCENT
               </p>
               <p className="mt-0.5 truncate whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-espresso-300">
                 {current?.label ?? "Inventory"}

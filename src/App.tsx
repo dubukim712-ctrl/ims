@@ -1,34 +1,48 @@
-import { lazy } from 'react';
-import { Loader2 } from 'lucide-react';
-import { Route, Routes } from 'react-router-dom';
-import { AppLayout } from '@/components/layout/AppLayout';
-import { SetupNotice } from '@/components/layout/SetupNotice';
-import { BranchProvider } from '@/context/BranchContext';
-import { AuthProvider, useAuth } from '@/context/AuthContext';
-import { RealtimeProvider } from '@/context/RealtimeProvider';
-import { isSupabaseConfigured } from '@/lib/supabase';
-import { LoginPage } from '@/pages/LoginPage';
+import { lazy } from "react";
+import { Loader2 } from "lucide-react";
+import { Route, Routes } from "react-router-dom";
+import { AppLayout } from "@/components/layout/AppLayout";
+import { SetupNotice } from "@/components/layout/SetupNotice";
+import { BranchProvider } from "@/context/BranchContext";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { RealtimeProvider } from "@/context/RealtimeProvider";
+import { isSupabaseConfigured } from "@/lib/supabase";
+import { LoginPage } from "@/pages/LoginPage";
 
 const DashboardPage = lazy(() =>
-  import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })),
+  import("@/pages/DashboardPage").then((module) => ({
+    default: module.DashboardPage,
+  })),
 );
 const InventoryPage = lazy(() =>
-  import('@/pages/InventoryPage').then((module) => ({ default: module.InventoryPage })),
+  import("@/pages/InventoryPage").then((module) => ({
+    default: module.InventoryPage,
+  })),
 );
 const StockInPage = lazy(() =>
-  import('@/pages/StockInPage').then((module) => ({ default: module.StockInPage })),
+  import("@/pages/StockInPage").then((module) => ({
+    default: module.StockInPage,
+  })),
 );
 const DailyUsagePage = lazy(() =>
-  import('@/pages/DailyUsagePage').then((module) => ({ default: module.DailyUsagePage })),
+  import("@/pages/DailyUsagePage").then((module) => ({
+    default: module.DailyUsagePage,
+  })),
 );
 const RecipesAuditPage = lazy(() =>
-  import('@/pages/RecipesAuditPage').then((module) => ({ default: module.RecipesAuditPage })),
+  import("@/pages/RecipesAuditPage").then((module) => ({
+    default: module.RecipesAuditPage,
+  })),
 );
 const ReportsPage = lazy(() =>
-  import('@/pages/ReportsPage').then((module) => ({ default: module.ReportsPage })),
+  import("@/pages/ReportsPage").then((module) => ({
+    default: module.ReportsPage,
+  })),
 );
 const NotFoundPage = lazy(() =>
-  import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
+  import("@/pages/NotFoundPage").then((module) => ({
+    default: module.NotFoundPage,
+  })),
 );
 
 function SessionLoading() {
@@ -36,7 +50,7 @@ function SessionLoading() {
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-cream-50 px-4">
       <img
         src="/logo.png"
-        alt="J.Cresent Cafe & Eatery"
+        alt="J.Crescent Cafe & Eatery"
         className="h-14 w-14 rounded-2xl bg-espresso-900 object-contain p-1 shadow-card"
       />
       <div className="flex items-center gap-2 text-sm text-espresso-500">
